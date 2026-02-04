@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Expense Tracker</h1>
+
+    <form id="transaction-form">
+        <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+        </select>
+        <input type="number" id="amount" placeholder="Amount" required>
+        <input type="text" id="category" placeholder="Category" required>
+        <input type="text" id="description" placeholder="Description" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Transactions</h2>
+    <table id="transaction-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Actions</th> <!-- Add a column for Delete button -->
+            </tr>
+        </thead>
+        <tbody id="transactionTableBody"></tbody>
+    </table>
+
+    <script>
+        const form = document.getElementById('transaction-form');
+        const transactionTableBody = document.getElementById('transactionTableBody');
+
+        // Fetch and display transactions
+        async function loadTransactions() {
+            const res = await fetch('/transactions');
+            const transactions = await res.json();
+            transactionTableBody.innerHTML = ''; // Clear the table first
+            transactions.forEach(transaction => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${transaction[1]}</td>
+                    <td>${transaction[2]}</td>
+                    <td>${transaction[3]}</td>
+                    <td>${transaction[4]}</td>
+                    <td>${transaction[5]}</td>
+                    <td><button class="delete" onclick="deleteTransaction(${transaction[0]})">Delete</button></td>
+                `;
+                transactionTableBody.appendChild(row);
+            });
+        }
+
+        // Add transaction
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                type: document.getElementById('type').value,
+                amount: parseFloat(document.getElementById('amount').value),
+                category: document.getElementById('category').value,
+                description: document.getElementById('description').value
+            };
+            
+            const res = await fetch('/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+            
+            if (res.ok) {
+                loadTransactions(); // Reload the transactions after adding
+            }
+        });
+
+        // Delete transaction
+        async function deleteTransaction(id) {
+            const res = await fetch(`/delete/${id}`, {
+                method: 'DELETE'
+            });
+            if (res.ok) {
+                loadTransactions(); // Reload the transactions after deleting
+            }
+        }
+
+        // Initial load of transactions
+        loadTransactions();
+    </script>
+</body>
+</html>

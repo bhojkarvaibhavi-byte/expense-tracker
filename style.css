@@ -1,0 +1,124 @@
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff; /* Light blue background */
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2 {
+    color: #1e90ff; /* Dark blue color for headings */
+    text-align: center;
+}
+
+/* Form and Input Styling */
+form {
+    background-color: #ffffff;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+form input, form select, form button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+form input, form select {
+    margin-bottom: 15px;
+}
+
+form button {
+    background-color: #1e90ff; /* Dark Blue for Add Button */
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #4682b4; /* Slightly lighter blue on hover */
+}
+
+/* Table Styling */
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #1e90ff; /* Dark Blue for Table Header */
+    color: white;
+}
+
+td {
+    background-color: #f9f9f9;
+}
+
+td button {
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Delete Button (Red) */
+td button.delete {
+    background-color: #ff6347; /* Red for Delete Button */
+    color: white;
+}
+
+td button.delete:hover {
+    background-color: #ff4500; /* Darker Red on Hover */
+}
+
+td button.add {
+    background-color: #1e90ff; /* Blue for Add Button */
+    color: white;
+}
+
+td button.add:hover {
+    background-color: #4682b4; /* Lighter Blue on Hover */
+}
+
+/* Summary Box Styling */
+#summary {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+#summary h2 {
+    color: #1e90ff;
+}
+
+#summary p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
